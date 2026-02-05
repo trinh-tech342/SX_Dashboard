@@ -1,0 +1,140 @@
+:root {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --bg: #f8fafc;
+    --text: #1e293b;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 10px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+h2 { font-size: 1.2rem; margin: 0; color: var(--primary); }
+
+.qr-placeholder {
+    width: 80px;
+    height: 80px;
+    border: 2px dashed #cbd5e1;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    font-size: 10px;
+    color: #94a3b8;
+    padding: 5px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.form-group h3 {
+    font-size: 1rem;
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-save { background-color: var(--success); }
+.btn-pdf { background-color: #64748b; }
+.btn-link { background-color: var(--primary); }
+.ingredient-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.ingredient-row input.ing-name { flex: 2; }
+.ingredient-row input.ing-qty { flex: 1; }
+
+.btn-remove {
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.btn-add {
+    background: #f1f5f9;
+    color: var(--primary);
+    border: 1px dashed var(--primary);
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Responsive cho màn hình cực nhỏ */
+@media (max-width: 480px) {
+    .input-grid { grid-template-columns: 1fr; }
+    .ingredient-row { flex-wrap: nowrap; }
+    .ing-name { font-size: 14px; }
+}
