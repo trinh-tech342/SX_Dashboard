@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sản Xuất</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container" id="report-content">
+        <header>
+            <h2>HỒ SƠ PHA CHẾ</h2>
+            <div class="qr-placeholder">KHUNG MÃ QR</div>
+        </header>
+
+        <form id="production-form">
+            <div class="form-group">
+                <h3>Thông tin lô</h3>
+                <div class="input-grid">
+                    <div class="field"><label>Số Lô</label><input type="text" id="lot_no" required></div>
+                    <div class="field"><label>Công thức</label><input type="text" id="recipe"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <h3>Nguyên liệu</h3>
+                <div id="ingredient-container">
+                    <div class="ingredient-row">
+                        <input type="text" placeholder="Tên nguyên liệu" class="ing-name" required>
+                        <input type="number" placeholder="Số lượng" class="ing-qty" step="0.01" required>
+                        <button type="button" class="btn-remove">✕</button>
+                    </div>
+                </div>
+                <button type="button" id="add-ingredient" class="btn-add">+ Thêm nguyên liệu</button>
+            </div>
+
+            <div class="form-group">
+                <h3>Vận hành</h3>
+                <input type="text" id="machine_value" placeholder="Thông số máy" style="margin-bottom:15px">
+                <div class="input-grid">
+                    <div class="field"><label>Ngày bắt đầu</label><input type="date" id="date_start"></div>
+                    <div class="field"><label>Giờ bắt đầu</label><input type="time" id="time_start"></div>
+                </div>
+                <div class="input-grid">
+                    <div class="field"><label>Ngày kết thúc</label><input type="date" id="date_finish"></div>
+                    <div class="field"><label>Giờ kết thúc</label><input type="time" id="time_finish"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-save">LƯU DỮ LIỆU</button>
+                <button type="button" id="btn-pdf" class="btn btn-pdf">XUẤT PDF</button>
+                <button type="button" id="btn-sheet" class="btn btn-link">MỞ GOOGLE SHEET</button>
+            </div>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
